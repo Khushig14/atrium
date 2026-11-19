@@ -53,3 +53,16 @@ test("the directory never shows stored passwords", async () => {
   const res = await agent.get("/directory");
   assert.doesNotMatch(res.text, /scrypt:/, "a password hash has leaked into the page");
 });
+
+test("a search with an apostrophe is matched as text, not run as SQL", async () => {
+  const { app } = freshApp();
+  const agent = await signIn(app, ALICE.username, ALICE.password);
+
+  const res = await agent.get("/directory").query({ q: "Nolan'" });
+  assert.equal(res.status, 200);              // repaired: 200; original handler: 500 -> fails
+
+  const rows = resultsTable(res.text);
+  assert.doesNotMatch(rows, /Alice Nolan/);   // "Nolan'" matches nobody
+  assert.doesNotMatch(rows, /Bob Keane/);
+  assert.doesNotMatch(rows, /Morgan Doyle/);
+});
