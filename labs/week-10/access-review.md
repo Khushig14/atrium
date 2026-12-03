@@ -1,7 +1,7 @@
 # Week 10 access control review
 
-Your name:
-Date:
+Your name: Khushi Ganatra
+Date: 02/12/26
 
 Keep the account, method, path, status and identifying response details together.
 Do not copy passwords or a whole profile response into this record. If a result
